@@ -1,0 +1,151 @@
+% ------------------------
+% example.tex
+% ------------------------
+% This file demonstrates various features of the note-thesis.cls class
+
+\documentclass{NoteThesis/note-thesis}
+
+% ------------------------
+% Document Information
+% ------------------------
+
+% Course name shown in the header (right side)
+\course{Composite Materials}
+
+% Title page information
+\coursetitle{Composite Materials}  % Course title
+\semester{2024A}                    % Academic semester
+\teacher{Prof. Zhang}               % Instructor name
+
+\begin{document}
+
+% ------------------------
+% Title Page
+% ------------------------
+% \maketitle generates a title page with course title, semester, and instructor
+% A horizontal line is automatically drawn below
+\maketitle
+
+% ------------------------
+% Table of Contents
+% ------------------------
+% \tableofcontents generates a two-column TOC with depth up to subsection (level 2)
+\tableofcontents
+
+\newpage
+
+% ------------------------
+% Section Styles
+% ------------------------
+
+\section{Numbered Section Title}
+% Numbered sections use mynote_color, format: "1. Title"
+
+% Subsections also use mynote_color, format: "1.1. Title"
+
+This is content under a subsection.
+
+\subsubsection{Subsubsection Example}
+% Subsubsections also use mynote_color, format: "1.1.1. Title"
+
+This is content under a subsubsection.
+
+\section*{Unnumbered Section Title}
+% Numberless sections have a small mynote_color square prefix (■)
+
+This is an unnumbered section. Notice the small square before the title, 
+which is a distinctive design feature of the note-thesis.cls class.
+
+% ------------------------
+% mynote_env Environment
+% ------------------------
+
+\section{Special Environments}
+
+\begin{mynote_env}[frametitle=Note]
+% The mynote_env environment creates colored background boxes
+% Background color: mynote_color!22 (light blue)
+% Title color: mynote_color
+
+This is an example of the \texttt{mynote\_env} environment. This environment is suitable for:
+\begin{itemize}
+    \item Important notes and reminders
+    \item Definitions of key concepts
+    \item Content that needs to be highlighted
+\end{itemize}
+
+\end{mynote_env}
+
+% ------------------------
+% Code Highlighting
+% ------------------------
+
+\section{Code Highlighting}
+
+Below is a Python code example using the \texttt{mynote\_coding} style:
+
+\begin{lstlisting}[language=Python, caption=Python Code Example]
+# Calculate composite material elastic modulus
+def calculate_modulus(E_f, E_m, V_f):
+    """
+    Calculate composite elastic modulus using the rule of mixtures
+    E_f: Fiber elastic modulus
+    E_m: Matrix elastic modulus
+    V_f: Fiber volume fraction
+    """
+    E_c = E_f * V_f + E_m * (1 - V_f)
+    return E_c
+
+# Example
+E_fiber = 230e9  # Carbon fiber: 230 GPa
+E_matrix = 3e9   # Epoxy resin: 3 GPa
+V_fiber = 0.6    # Fiber volume fraction: 60%
+
+E_composite = calculate_modulus(E_fiber, E_matrix, V_fiber)
+print(f"Composite elastic modulus: {E_composite/1e9:.2f} GPa")
+\end{lstlisting}
+
+% ------------------------
+% Page Layout
+% ------------------------
+
+\section{Page Layout}
+
+\subsection{Header}
+This document class sets up the following header:
+\begin{itemize}
+    \item Left: \texttt{QMUL Engineering School, NPU}
+    \item Right: Course name set by the \verb|\course{}| command
+\end{itemize}
+
+\subsection{Footer}
+The footer displays the current page number and total pages, formatted as:
+\texttt{current page of total pages} (e.g., \thepage{} of \pageref{LastPage})
+
+\subsection{Page Dimensions}
+The document uses A4 paper with the following margins:
+\begin{itemize}
+    \item Left margin: 25mm
+    \item Right margin: 20mm
+    \item Top margin: 25mm
+    \item Bottom margin: 25mm
+\end{itemize}
+
+% ------------------------
+% Summary
+% ------------------------
+
+\section*{Summary}
+
+This example document demonstrates the main features of \texttt{note-thesis.cls}:
+
+\begin{enumerate}
+    \item \textbf{Custom title page}: Set via \verb|\coursetitle|, \verb|\semester|, \verb|\teacher| commands
+    \item \textbf{Two-column TOC}: Automatically displayed in two columns, depth up to subsection
+    \item \textbf{Colored section titles}: Using mynote\_color (RGB: 0, 51, 102)
+    \item \textbf{Unnumbered section marker}: Small square prefix for unnumbered sections
+    \item \textbf{Note environment}: \texttt{mynote\_env} with colored background box
+    \item \textbf{Code highlighting}: Preset code style supporting multiple languages
+\end{enumerate}
+
+\end{document}
