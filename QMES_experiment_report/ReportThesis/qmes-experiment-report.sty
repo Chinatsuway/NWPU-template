@@ -1,0 +1,61 @@
+% ------------------------
+% qmes-experiment-report.sty
+% ------------------------
+% Ported from rho-class/rhoenvs.sty
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qmes-experiment-report}[2026/03/02]
+% ------------------------
+% Required Packages
+
+\RequirePackage{xcolor}
+\RequirePackage{mdframed}
+% ------------------------
+% Colors
+
+\definecolor{qmes_report_color}{RGB}{0, 51, 102}
+% ------------------------
+% Report Environment
+
+\newmdenv[
+    backgroundcolor=qmes_report_color!22, 
+    linecolor=qmes_report_color!22,
+    linewidth=0.7pt,
+    frametitle=\vskip0pt\bfseries,
+    frametitlerule=false,
+    frametitlefont=\color{qmes_report_color}\bfseries\sffamily,
+    frametitlealignment=\raggedright,
+    innertopmargin=3pt,
+    innerbottommargin=6pt,
+    innerleftmargin=6pt,
+    innerrightmargin=6pt,
+    font=\selectfont,
+    fontcolor=qmes_report_color,
+    frametitleaboveskip=8pt,
+    skipabove=10pt
+]{qmes_report_env}
+
+% ------------------------
+% English Abstract Environment
+
+\newenvironment{engabstract}{%
+    \par\noindent%
+    \makebox[0pt][l]{\color{qmes_report_color}\rule[0.4pt]{\linewidth}{1.2pt}}%
+    \hfill%
+    \raisebox{-0.35ex}{\setlength{\fboxsep}{1pt}\colorbox{white}{\bfseries\color{qmes_report_color}\small\enspace ABSTRACT\enspace}}%
+    \hfill%
+    \mbox{}%
+    \par\vspace{5pt}%
+    \small\itshape\noindent\ignorespaces
+}{%
+    \vspace{0pt}%
+    \par\noindent{\color{qmes_report_color}\rule{\linewidth}{0.8pt}}%
+    \vspace{0.5em}%
+}
+
+\newcommand{\keywords}[1]{%
+    \par\vspace{6pt}%
+    \noindent{\bfseries\color{qmes_report_color}\small Keywords:} \small\textit{#1}%
+}
+
+\endinput

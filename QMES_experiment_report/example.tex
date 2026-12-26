@@ -1,0 +1,81 @@
+\documentclass{ReportThesis/qmes-experiment-report}
+
+\usepackage[version=4]{mhchem}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% ------------------------
+% CJK support
+% ------------------------
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\course{Lab Report}
+\coursetitle{Example Report Using QMES Experiment Report Template}
+\teamNo{P7}
+\names{Dr. Example}
+
+\begin{document}
+
+\maketitle
+
+\begin{engabstract}
+This is a minimal example demonstrating the \texttt{qmes-experiment-report} template.
+It shows the title page, abstract environment, section styles, and group contribution table.
+\keywords{LaTeX, template, example, QMES}
+\end{engabstract}
+
+\begin{multicols}{2}
+
+\section{Introduction}
+
+The \texttt{qmes-experiment-report} class is designed for experiment reports and lab reports.
+It is based on the standard \texttt{article} class with a custom title page,
+colored headings, and a two-column table of contents.
+
+该模板现已支持中文、日文和韩文（CJK）文本输入。
+
+\section{Methods}
+
+\subsection{Equation Example}
+
+A simple equation:
+\begin{equation}
+    E = mc^2
+\end{equation}
+
+\section{Results}
+
+The template supports two-column layouts using the \texttt{multicols} environment.
+Figures can be placed with the usual \texttt{figure} environment.
+
+\section{Conclusion}
+
+This example covers the basic usage of the template.
+For more details, see \texttt{README.md} in the same directory.
+
+\end{multicols}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Sample table}
+    \begin{tabular}{ccc}
+        \toprule
+        Item & Value & Unit \\
+        \midrule
+        A & 1.2 & m \\
+        B & 3.4 & s \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\addcontributor{Alice}{Wrote the introduction and methods sections.}
+\addcontributor{Bob}{Prepared figures and performed data analysis.}
+\addcontributor{Carol}{Reviewed the report and formatted the bibliography.}
+
+\groupcontributions
+
+\end{document}
